@@ -2,6 +2,7 @@ import passport from "passport";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 import { CLIENT_ID, CLIENT_SECRET } from "./env.js";
 import User from "../models/user.model.js";
+
 passport.use(
   new GoogleStrategy(
     {
@@ -27,25 +28,25 @@ passport.use(
           email: profile.emails[0].value,
           fullName: profile.displayName,
         });
-        return done(null,user)
+        return done(null, user);
       } catch (err) {
-        done(err,null);
+        done(err, null);
       }
     },
   ),
 );
 
-passport.serializeUser((user,done)=>{
-  done(null,user._id)
-})
+passport.serializeUser((user, done) => {
+  done(null, user._id);
+});
 
-passport.deserializeUser(async (id,done)=>{
-  try{
+passport.deserializeUser(async (id, done) => {
+  try {
     const user = await User.findById(id);
-    done(null,user)
-  }catch(err){
-    done(err)
+    done(null, user);
+  } catch (err) {
+    done(err);
   }
-})
+});
 
-export default passport
+export default passport;
